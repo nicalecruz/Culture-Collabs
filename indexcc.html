@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Culture Collabs — Where Brands Meet Culture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --electric: #0066FF;
+    --electric-dim: #0047B3;
+    --electric-glow: rgba(0,102,255,0.18);
+    --electric-faint: rgba(0,102,255,0.07);
+    --black: #080808;
+    --grey-dark: #141414;
+    --grey-mid: #222222;
+    --grey-line: #2a2a2a;
+    --grey-muted: #cccccc;
+    --grey-light: #e8e8e8;
+    --white: #F5F5F5;
+    --white-pure: #ffffff;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+cursor: none;
+}
+
+/* ── CUSTOM CURSOR ─────────────────────────── */
+.cursor {
+width: 10px; height: 10px;
+background: var(–electric);
+border-radius: 50%;
+position: fixed; top: 0; left: 0;
+pointer-events: none; z-index: 9999;
+transform: translate(-50%,-50%);
+transition: width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+width: 36px; height: 36px;
+border: 1px solid rgba(0,102,255,0.5);
+border-radius: 50%;
+position: fixed; top: 0; left: 0;
+pointer-events: none; z-index: 9998;
+transform: translate(-50%,-50%);
+transition: transform .12s ease, width .2s, height .2s;
+}
+.cursor.hover { width: 16px; height: 16px; }
+.cursor-ring.hover { width: 56px; height: 56px; border-color: var(–electric); }
+
+/* ── NAV ───────────────────────────────────── */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 24px 48px;
+background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+}
+.nav-logo {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+letter-spacing: 0.12em;
+color: var(–white-pure);
+}
+.nav-logo span { color: var(–electric); }
+.nav-links { display: flex; gap: 40px; align-items: center; }
+.nav-links a {
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: #cccccc;
+text-decoration: none;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+transition: color .2s;
+}
+.nav-links a:hover { color: var(–white); }
+.nav-cta {
+background: var(–electric) !important;
+color: var(–white-pure) !important;
+padding: 10px 24px;
+border-radius: 2px;
+font-weight: 500 !important;
+}
+.nav-cta:hover { background: var(–electric-dim) !important; }
+
+/* ── HERO ──────────────────────────────────── */
+.hero {
+min-height: 100vh;
+display: flex; flex-direction: column; justify-content: center;
+padding: 120px 48px 80px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-grid-bg {
+position: absolute; inset: 0;
+background-image:
+linear-gradient(rgba(0,102,255,0.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,102,255,0.06) 1px, transparent 1px);
+background-size: 60px 60px;
+mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-scan {
+position: absolute; inset: 0; pointer-events: none;
+background: linear-gradient(to bottom, transparent 0%, rgba(0,102,255,0.03) 50%, transparent 100%);
+animation: scan 6s ease-in-out infinite;
+}
+@keyframes scan {
+0%, 100% { transform: translateY(-100%); opacity: 0; }
+30% { opacity: 1; }
+70% { opacity: 1; }
+100% { transform: translateY(200%); opacity: 0; }
+}
+
+.hero-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–electric);
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 28px;
+display: flex; align-items: center; gap: 12px;
+opacity: 0; animation: fadeUp .8s .2s forwards;
+}
+.hero-tag::before {
+content: ‘’;
+display: inline-block; width: 32px; height: 1px;
+background: var(–electric);
+}
+
+.hero-h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(72px, 10vw, 148px);
+line-height: 0.92;
+letter-spacing: -0.01em;
+color: var(–white-pure);
+margin-bottom: 12px;
+opacity: 0; animation: fadeUp .8s .35s forwards;
+}
+.hero-h1 .blue { color: var(–electric); }
+.hero-h1 .outline {
+-webkit-text-stroke: 1px rgba(255,255,255,0.25);
+color: transparent;
+}
+
+.hero-sub {
+font-size: 18px;
+color: #e0e0e0;
+max-width: 560px;
+line-height: 1.7;
+margin-top: 32px;
+margin-bottom: 48px;
+font-weight: 300;
+opacity: 0; animation: fadeUp .8s .5s forwards;
+}
+
+.hero-actions {
+display: flex; gap: 16px; align-items: center;
+opacity: 0; animation: fadeUp .8s .65s forwards;
+}
+
+.btn-primary {
+background: var(–electric);
+color: var(–white-pure);
+padding: 16px 36px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 500;
+letter-spacing: 0.04em;
+text-decoration: none;
+border-radius: 2px;
+border: none; cursor: none;
+transition: background .2s, transform .1s;
+display: inline-block;
+}
+.btn-primary:hover { background: #0052CC; transform: translateY(-1px); }
+
+.btn-ghost {
+color: var(–grey-light);
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+letter-spacing: 0.1em;
+text-decoration: none;
+text-transform: uppercase;
+padding: 16px 0;
+border-bottom: 1px solid var(–grey-line);
+transition: color .2s, border-color .2s;
+cursor: none;
+}
+.btn-ghost:hover { color: var(–white); border-color: var(–grey-muted); }
+
+.hero-stats {
+display: flex; gap: 60px; margin-top: 80px;
+opacity: 0; animation: fadeUp .8s .8s forwards;
+border-top: 1px solid var(–grey-line);
+padding-top: 40px;
+}
+.stat-num {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 42px;
+color: var(–electric);
+letter-spacing: 0.02em;
+line-height: 1;
+}
+.stat-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: #dddddd;
+text-transform: uppercase;
+letter-spacing: 0.12em;
+margin-top: 4px;
+}
+
+.hero-visual {
+position: absolute;
+right: -40px; top: 50%;
+transform: translateY(-50%);
+width: 500px; height: 500px;
+opacity: 0; animation: fadeIn 1.2s .4s forwards;
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 0.7; }
+}
+
+/* ── TICKER ────────────────────────────────── */
+.ticker {
+background: var(–electric);
+padding: 14px 0;
+overflow: hidden;
+white-space: nowrap;
+}
+.ticker-inner {
+display: inline-flex; gap: 0;
+animation: ticker 22s linear infinite;
+}
+.ticker-item {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 15px;
+letter-spacing: 0.15em;
+color: var(–white-pure);
+padding: 0 40px;
+display: inline-flex; align-items: center; gap: 20px;
+}
+.ticker-dot {
+width: 4px; height: 4px;
+border-radius: 50%;
+background: rgba(255,255,255,0.4);
+flex-shrink: 0;
+}
+@keyframes ticker {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* ── SECTION BASE ──────────────────────────── */
+section { padding: 120px 48px; }
+
+.section-tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–electric);
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 20px;
+display: flex; align-items: center; gap: 10px;
+}
+.section-tag::before {
+content: ‘//’;
+opacity: 0.4;
+}
+
+.section-h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(48px, 6vw, 80px);
+line-height: 0.95;
+color: var(–white-pure);
+margin-bottom: 20px;
+}
+
+.section-lead {
+font-size: 17px;
+color: #e0e0e0;
+max-width: 520px;
+line-height: 1.75;
+font-weight: 300;
+}
+
+/* ── WHAT IT IS ────────────────────────────── */
+.what {
+background: var(–grey-dark);
+border-top: 1px solid var(–grey-line);
+border-bottom: 1px solid var(–grey-line);
+}
+.what-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+margin-top: 64px;
+align-items: start;
+}
+.what-statement {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 4vw, 54px);
+line-height: 1.05;
+color: var(–white-pure);
+}
+.what-statement .blue { color: var(–electric); }
+.what-points { display: flex; flex-direction: column; gap: 28px; }
+.what-point {
+display: flex; gap: 20px; align-items: flex-start;
+padding-bottom: 28px;
+border-bottom: 1px solid var(–grey-line);
+}
+.what-point:last-child { border-bottom: none; padding-bottom: 0; }
+.point-num {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: var(–electric);
+padding-top: 4px;
+flex-shrink: 0;
+}
+.point-text h4 {
+font-size: 15px;
+font-weight: 500;
+color: var(–white);
+margin-bottom: 6px;
+}
+.point-text p {
+font-size: 14px;
+color: #dddddd;
+line-height: 1.7;
+}
+
+/* ── VERTICALS ─────────────────────────────── */
+.verticals-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 2px;
+margin-top: 64px;
+}
+.vertical-card {
+background: var(–grey-dark);
+padding: 48px 32px;
+border: 1px solid var(–grey-line);
+position: relative;
+overflow: hidden;
+transition: border-color .3s, background .3s;
+cursor: none;
+}
+.vertical-card::before {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0; right: 0;
+height: 2px;
+background: var(–electric);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform .3s ease;
+}
+.vertical-card:hover { background: var(–grey-mid); border-color: rgba(0,102,255,0.3); }
+.vertical-card:hover::before { transform: scaleX(1); }
+.vertical-icon {
+font-size: 32px;
+margin-bottom: 24px;
+display: block;
+}
+.vertical-name {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 32px;
+color: var(–white-pure);
+letter-spacing: 0.04em;
+margin-bottom: 12px;
+}
+.vertical-desc {
+font-size: 13px;
+color: #dddddd;
+line-height: 1.7;
+}
+.vertical-tag {
+display: inline-block;
+margin-top: 20px;
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–electric);
+letter-spacing: 0.15em;
+text-transform: uppercase;
+border: 1px solid rgba(0,102,255,0.3);
+padding: 4px 10px;
+border-radius: 2px;
+}
+
+/* ── HOW IT WORKS ──────────────────────────── */
+.how { background: var(–black); }
+.how-steps {
+margin-top: 72px;
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 2px;
+}
+.how-step {
+padding: 48px 40px;
+background: var(–grey-dark);
+border: 1px solid var(–grey-line);
+position: relative;
+}
+.step-number {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 80px;
+color: var(–electric-faint);
+line-height: 1;
+position: absolute;
+top: 24px; right: 32px;
+border: 1px solid rgba(0,102,255,0.12);
+width: 72px; height: 72px;
+display: flex; align-items: center; justify-content: center;
+font-size: 28px;
+color: rgba(0,102,255,0.3);
+}
+.step-who {
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+color: var(–electric);
+letter-spacing: 0.18em;
+text-transform: uppercase;
+margin-bottom: 16px;
+display: flex; align-items: center; gap: 8px;
+}
+.step-who::before { content: ‘’; width: 16px; height: 1px; background: var(–electric); }
+.how-step h3 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+color: var(–white-pure);
+margin-bottom: 12px;
+letter-spacing: 0.03em;
+}
+.how-step p {
+font-size: 14px;
+color: #dddddd;
+line-height: 1.75;
+}
+
+/* ── WHO IT’S FOR ──────────────────────────── */
+.who { background: var(–grey-dark); border-top: 1px solid var(–grey-line); }
+.who-grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 24px;
+margin-top: 64px;
+}
+.who-card {
+border: 1px solid var(–grey-line);
+padding: 40px 32px;
+background: var(–black);
+position: relative;
+transition: border-color .3s;
+cursor: none;
+}
+.who-card:hover { border-color: rgba(0,102,255,0.4); }
+.who-card.featured {
+border-color: var(–electric);
+background: rgba(0,102,255,0.04);
+}
+.who-badge {
+display: inline-block;
+font-family: ‘DM Mono’, monospace;
+font-size: 10px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 5px 12px;
+border-radius: 2px;
+margin-bottom: 24px;
+}
+.badge-talent { background: rgba(0,102,255,0.12); color: var(–electric); }
+.badge-brand { background: var(–electric); color: var(–white-pure); }
+.badge-agency { background: var(–grey-line); color: var(–grey-light); }
+.who-card h3 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 30px;
+color: var(–white-pure);
+margin-bottom: 16px;
+letter-spacing: 0.03em;
+}
+.who-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.who-list li {
+font-size: 13px;
+color: #dddddd;
+display: flex; gap: 10px; align-items: flex-start;
+line-height: 1.6;
+}
+.who-list li::before {
+content: ‘→’;
+color: var(–electric);
+flex-shrink: 0;
+font-size: 12px;
+margin-top: 1px;
+}
+
+/* ── DIFFERENTIATORS ───────────────────────── */
+.diff {
+background: var(–black);
+border-top: 1px solid var(–grey-line);
+}
+.diff-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 2px;
+margin-top: 64px;
+}
+.diff-item {
+padding: 48px 40px;
+background: var(–grey-dark);
+border: 1px solid var(–grey-line);
+display: flex; gap: 28px; align-items: flex-start;
+}
+.diff-icon {
+width: 44px; height: 44px;
+border: 1px solid rgba(0,102,255,0.3);
+display: flex; align-items: center; justify-content: center;
+font-size: 18px;
+flex-shrink: 0;
+color: var(–electric);
+background: rgba(0,102,255,0.06);
+}
+.diff-item h4 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 22px;
+color: var(–white-pure);
+margin-bottom: 8px;
+letter-spacing: 0.04em;
+}
+.diff-item p {
+font-size: 13px;
+color: #dddddd;
+line-height: 1.75;
+}
+
+/* ── FOUNDING PARTNER CTA ──────────────────── */
+.founding {
+background: var(–electric);
+padding: 100px 48px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.founding::before {
+content: ‘’;
+position: absolute; inset: 0;
+background-image:
+linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+.founding-inner { position: relative; z-index: 1; }
+.founding-eyebrow {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: rgba(255,255,255,0.6);
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 24px;
+}
+.founding h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(52px, 7vw, 96px);
+color: var(–white-pure);
+line-height: 0.92;
+margin-bottom: 24px;
+}
+.founding p {
+font-size: 17px;
+color: rgba(255,255,255,0.75);
+max-width: 520px;
+margin: 0 auto 48px;
+line-height: 1.7;
+}
+.founding-price {
+display: inline-flex;
+align-items: baseline;
+gap: 8px;
+background: rgba(0,0,0,0.2);
+padding: 16px 32px;
+border-radius: 2px;
+margin-bottom: 40px;
+}
+.price-amount {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 52px;
+color: var(–white-pure);
+line-height: 1;
+}
+.price-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 12px;
+color: rgba(255,255,255,0.6);
+letter-spacing: 0.1em;
+}
+.founding-spots {
+display: flex;
+justify-content: center;
+gap: 8px;
+margin-bottom: 40px;
+}
+.spot {
+width: 12px; height: 12px;
+border-radius: 50%;
+background: rgba(0,0,0,0.3);
+}
+.spot.filled { background: var(–white-pure); }
+.btn-founding {
+display: inline-block;
+background: var(–black);
+color: var(–white-pure);
+padding: 18px 52px;
+font-family: ‘DM Sans’, sans-serif;
+font-size: 14px;
+font-weight: 500;
+letter-spacing: 0.04em;
+text-decoration: none;
+border-radius: 2px;
+transition: background .2s, transform .1s;
+cursor: none;
+}
+.btn-founding:hover { background: var(–grey-dark); transform: translateY(-1px); }
+.founding-note {
+margin-top: 24px;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: rgba(255,255,255,0.45);
+letter-spacing: 0.1em;
+}
+
+/* ── SOCIAL PROOF ──────────────────────────── */
+.proof {
+background: var(–grey-dark);
+border-top: 1px solid var(–grey-line);
+border-bottom: 1px solid var(–grey-line);
+padding: 80px 48px;
+text-align: center;
+}
+.proof-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: #bbbbbb;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+margin-bottom: 40px;
+}
+.proof-quote {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(28px, 4vw, 48px);
+color: var(–white-pure);
+line-height: 1.1;
+max-width: 800px;
+margin: 0 auto 20px;
+}
+.proof-quote .hl { color: var(–electric); }
+
+/* ── FOOTER ────────────────────────────────── */
+footer {
+background: var(–black);
+padding: 60px 48px 40px;
+border-top: 1px solid var(–grey-line);
+}
+.footer-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 48px;
+}
+.footer-brand {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+letter-spacing: 0.1em;
+color: var(–white-pure);
+}
+.footer-brand span { color: var(–electric); }
+.footer-tagline {
+font-size: 13px;
+color: #cccccc;
+margin-top: 6px;
+}
+.footer-links {
+display: flex; gap: 32px;
+}
+.footer-links a {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: #cccccc;
+text-decoration: none;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+transition: color .2s;
+cursor: none;
+}
+.footer-links a:hover { color: var(–electric); }
+.footer-bottom {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-top: 1px solid var(–grey-line);
+padding-top: 28px;
+}
+.footer-copy {
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+color: #cccccc;
+letter-spacing: 0.06em;
+}
+.footer-copy span { color: var(–electric); }
+
+/* ── SCROLL REVEAL ─────────────────────────── */
+.reveal {
+opacity: 0;
+transform: translateY(32px);
+transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+nav { padding: 20px 24px; }
+.nav-links { display: none; }
+section { padding: 80px 24px; }
+.hero { padding: 100px 24px 60px; }
+.hero-h1 { font-size: 72px; }
+.hero-visual { display: none; }
+.hero-stats { gap: 32px; flex-wrap: wrap; }
+.what-grid { grid-template-columns: 1fr; gap: 48px; }
+.verticals-grid { grid-template-columns: 1fr 1fr; }
+.how-steps { grid-template-columns: 1fr; }
+.who-grid { grid-template-columns: 1fr; }
+.diff-row { grid-template-columns: 1fr; }
+.footer-top { flex-direction: column; gap: 32px; }
+.founding { padding: 80px 24px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" style="text-decoration:none;"><div class="nav-logo">Culture<span>.</span>Collabs</div></a>
+  <div class="nav-links">
+    <a href="#verticals">Verticals</a>
+    <a href="#how">How It Works</a>
+    <a href="#who">Who It's For</a>
+    <a href="#founding" class="nav-cta">Get Founding Access</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-scan"></div>
+
+  <div class="hero-tag">The only platform of its kind</div>
+
+  <h1 class="hero-h1">
+    Where<br>
+    <span class="blue">Brands</span><br>
+    <span class="outline">Meet Culture</span>
+  </h1>
+
+  <p class="hero-sub">
+    The only curated platform where brands execute paid collaborations with talent across sports, music, visual arts, and lifestyle — in one place. No agencies. No gifted deals. Real culture. Real money.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#founding" class="btn-primary">Claim Founding Partner Spot</a>
+    <a href="https://www.culturecollabs.com/app" target="_blank" rel="noopener" class="btn-ghost">See how it works →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Culture Verticals</div>
+    </div>
+    <div>
+      <div class="stat-num">10</div>
+      <div class="stat-label">Founding Spots</div>
+    </div>
+    <div>
+      <div class="stat-num">0</div>
+      <div class="stat-label">Gifted Deals. Ever.</div>
+    </div>
+    <div>
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Paid Collabs Only</div>
+    </div>
+  </div>
+
+  <!-- decorative SVG orb -->
+
+  <svg class="hero-visual" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="200" stroke="rgba(0,102,255,0.15)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="160" stroke="rgba(0,102,255,0.12)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="120" stroke="rgba(0,102,255,0.1)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="80" fill="rgba(0,102,255,0.06)" stroke="rgba(0,102,255,0.2)" stroke-width="1"/>
+    <circle cx="250" cy="250" r="4" fill="#0066FF"/>
+    <line x1="50" y1="250" x2="450" y2="250" stroke="rgba(0,102,255,0.1)" stroke-width="1"/>
+    <line x1="250" y1="50" x2="250" y2="450" stroke="rgba(0,102,255,0.1)" stroke-width="1"/>
+    <line x1="109" y1="109" x2="391" y2="391" stroke="rgba(0,102,255,0.07)" stroke-width="1"/>
+    <line x1="391" y1="109" x2="109" y2="391" stroke="rgba(0,102,255,0.07)" stroke-width="1"/>
+    <circle cx="250" cy="50" r="5" fill="rgba(0,102,255,0.5)"/>
+    <circle cx="450" cy="250" r="5" fill="rgba(0,102,255,0.5)"/>
+    <circle cx="250" cy="450" r="5" fill="rgba(0,102,255,0.3)"/>
+    <circle cx="50" cy="250" r="5" fill="rgba(0,102,255,0.3)"/>
+    <text x="270" y="100" fill="rgba(0,102,255,0.5)" font-family="monospace" font-size="11">SPORTS</text>
+    <text x="370" y="260" fill="rgba(0,102,255,0.5)" font-family="monospace" font-size="11">MUSIC</text>
+    <text x="120" y="260" fill="rgba(0,102,255,0.5)" font-family="monospace" font-size="11">VISUAL ARTS</text>
+    <text x="205" y="430" fill="rgba(0,102,255,0.5)" font-family="monospace" font-size="11">LIFESTYLE</text>
+    <animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="40s" repeatCount="indefinite"/>
+  </svg>
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">Sports Collabs<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Music Campaigns<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Visual Arts Deals<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Lifestyle Brands<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Paid Only. Always.<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Vetted Talent<span class="ticker-dot"></span></span>
+    <span class="ticker-item">No Agencies<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Real Campaigns<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Sports Collabs<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Music Campaigns<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Visual Arts Deals<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Lifestyle Brands<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Paid Only. Always.<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Vetted Talent<span class="ticker-dot"></span></span>
+    <span class="ticker-item">No Agencies<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Real Campaigns<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- WHAT IT IS -->
+
+<section class="what">
+  <div class="section-tag">What it is</div>
+  <h2 class="section-h2">Built different.<br>By design.</h2>
+  <div class="what-grid reveal">
+    <div>
+      <div class="what-statement">
+        Not a marketplace.<br>
+        Not an agency.<br>
+        <span class="blue">A membership.</span>
+      </div>
+    </div>
+    <div class="what-points">
+      <div class="what-point">
+        <div class="point-num">01</div>
+        <div class="point-text">
+          <h4>Curated, not open</h4>
+          <p>Every talent on Culture Collabs is hand-selected. Brands don't scroll through thousands of random profiles. They get matched to the right people for their campaign.</p>
+        </div>
+      </div>
+      <div class="what-point">
+        <div class="point-num">02</div>
+        <div class="point-text">
+          <h4>Paid deals only</h4>
+          <p>No gifted campaigns. No "exposure" deals. Every collaboration that happens on this platform has real money attached. That's the policy, not the exception.</p>
+        </div>
+      </div>
+      <div class="what-point">
+        <div class="point-num">03</div>
+        <div class="point-text">
+          <h4>Cross-vertical by design</h4>
+          <p>Sports, music, visual arts, and lifestyle live under one roof. A brand can run a campaign that touches all four. No platform does this. Until now.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERTICALS -->
+
+<section id="verticals" style="background: var(--black); border-top: 1px solid var(--grey-line);">
+  <div class="section-tag">The verticals</div>
+  <h2 class="section-h2">Four pillars.<br>One platform.</h2>
+  <div class="verticals-grid reveal">
+    <div class="vertical-card">
+      <span class="vertical-icon">⚡</span>
+      <div class="vertical-name">Sports</div>
+      <p class="vertical-desc">Athletes, trainers, sports creators, NIL talent, team ambassadors. From professional leagues to college athletes hungry for their first brand deal.</p>
+      <span class="vertical-tag">Athletes · NIL · Performance</span>
+    </div>
+    <div class="vertical-card">
+      <span class="vertical-icon">🎵</span>
+      <div class="vertical-name">Music</div>
+      <p class="vertical-desc">Recording artists, producers, DJs, emerging musicians, music influencers. Talent that moves culture through sound and shapes what brands want to be associated with.</p>
+      <span class="vertical-tag">Artists · DJs · Producers</span>
+    </div>
+    <div class="vertical-card">
+      <span class="vertical-icon">🎨</span>
+      <div class="vertical-name">Visual Arts</div>
+      <p class="vertical-desc">Painters, muralists, photographers, digital artists. The vertical no other platform serves — brand commissions, capsule collaborations, and campaign artwork.</p>
+      <span class="vertical-tag">Painters · Muralists · Photographers</span>
+    </div>
+    <div class="vertical-card">
+      <span class="vertical-icon">✦</span>
+      <div class="vertical-name">Lifestyle</div>
+      <p class="vertical-desc">Creators who live at the intersection of culture, fashion, wellness, and community. The connective tissue between sports, music, art, and the consumer.</p>
+      <span class="vertical-tag">Fashion · Wellness · Community</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how" class="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-h2">Simple by design.<br>Powerful by default.</h2>
+  <div class="how-steps reveal">
+    <div class="how-step">
+      <div class="step-number">01</div>
+      <div class="step-who">For brands</div>
+      <h3>Post a Collab Brief</h3>
+      <p>Tell us what you need — the vertical, the deliverable, the budget, the timeline. No long RFPs. No agency briefs. A clear ask gets a matched answer.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-number">02</div>
+      <div class="step-who">We match</div>
+      <h3>Get Matched to Talent</h3>
+      <p>Culture Collabs surfaces the right talent from our curated roster based on your brief. You review profiles, portfolios, and rates. You pick. We connect.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-number">03</div>
+      <div class="step-who">Everyone wins</div>
+      <h3>Execute & Get Paid</h3>
+      <p>All communication, deal terms, and payments happen inside the platform. Funds are held in escrow and released when deliverables are confirmed. Clean. Fast. Documented.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+
+<section id="who" class="who">
+  <div class="section-tag">Who it's for</div>
+  <h2 class="section-h2">Three seats.<br>One table.</h2>
+  <div class="who-grid reveal">
+    <div class="who-card">
+      <span class="who-badge badge-talent">Talent & Creators</span>
+      <h3>Get Paid for Your Culture</h3>
+      <ul class="who-list">
+        <li>Athletes, musicians, visual artists, lifestyle creators</li>
+        <li>Curated profile visible to vetted brands actively spending</li>
+        <li>Paid deals only — no gifted campaigns, no exposure trades</li>
+        <li>Optional featured placement to appear first in brand searches</li>
+        <li>Manage all your deals in one dashboard</li>
+      </ul>
+    </div>
+    <div class="who-card featured">
+      <span class="who-badge badge-brand">Brands</span>
+      <h3>Culture You Can't Fake</h3>
+      <ul class="who-list">
+        <li>Access to curated talent across all four culture verticals</li>
+        <li>Post a collab brief and get matched — no cold outreach</li>
+        <li>Pre-load your collab budget in your brand wallet</li>
+        <li>All payments, contracts, and communications in one place</li>
+        <li>Cross-vertical campaigns: sports + music + art in one brief</li>
+      </ul>
+    </div>
+    <div class="who-card">
+      <span class="who-badge badge-agency">Managers & Agencies</span>
+      <h3>Your Roster, Centralized</h3>
+      <ul class="who-list">
+        <li>Manage multiple talent clients from a single account</li>
+        <li>Collab briefs matched to your full roster, not just one client</li>
+        <li>Deal history, payment tracking, and reporting in one view</li>
+        <li>Early access to inbound brand opportunities before they post publicly</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+
+<section class="diff">
+  <div class="section-tag reveal">Why Culture Collabs wins</div>
+  <h2 class="section-h2 reveal">The things no<br>competitor has.</h2>
+  <div class="diff-row reveal">
+    <div class="diff-item">
+      <div class="diff-icon">◈</div>
+      <div>
+        <h4>Curation is the moat</h4>
+        <p>Every rejection of a creator makes the platform more valuable to brands. Being selective is the product. We market our acceptance rate — because it's low, and that's the point.</p>
+      </div>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">$</div>
+      <div>
+        <h4>Paid only. Always.</h4>
+        <p>The platform guarantee that no other platform makes: every collaboration has money attached. No gifted deals. No exceptions. Talent trusts that. Brands respect that.</p>
+      </div>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">✕</div>
+      <div>
+        <h4>The intersection no one owns</h4>
+        <p>Sports × Music × Visual Arts × Lifestyle under one roof. A brand wanting a cross-cultural campaign no longer needs four agencies. They need one platform. This one.</p>
+      </div>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">◎</div>
+      <div>
+        <h4>NIL athletes — untapped</h4>
+        <p>College athletes with NIL rights are the most underserved talent pool in creator marketing. We're building the first curated infrastructure for NIL brand deals in culture. Nobody else is here yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF QUOTE -->
+
+<section class="proof reveal">
+  <div class="proof-label">The sentence no competitor can say</div>
+  <div class="proof-quote">
+    "The only curated platform where brands execute <span class="hl">paid collabs</span> with talent across <span class="hl">sports, music, visual arts, and lifestyle</span>."
+  </div>
+</section>
+
+<!-- FOUNDING PARTNER CTA -->
+
+<section id="founding" class="founding">
+  <div class="founding-inner">
+    <div class="founding-eyebrow">// Limited offer — pre-launch only</div>
+    <h2>Become a<br>Founding Partner</h2>
+    <p>10 spots. One-time investment. Lifetime benefits. This offer disappears the day we launch publicly — and the price goes up permanently.</p>
+
+```
+<div style="display:flex; flex-direction:column; align-items:center; gap:0;">
+  <div class="founding-price">
+    <span class="price-amount">$5,000</span>
+    <span class="price-label">one-time</span>
+  </div>
+</div>
+
+<div class="founding-spots" aria-label="3 of 10 spots filled">
+  <div class="spot filled"></div>
+  <div class="spot filled"></div>
+  <div class="spot filled"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+  <div class="spot"></div>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:40px; max-width:600px; margin-left:auto; margin-right:auto;">
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">★ Founding Partner badge — permanent</span>
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">30-day early access to all new talent</span>
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">Rate locked forever</span>
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">1 fully managed campaign</span>
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">Named on launch page + press</span>
+  <span style="font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.2); padding:6px 14px; border-radius:2px; letter-spacing:0.1em;">Quarterly roadmap calls</span>
+</div>
+
+<a href="mailto:info@culturecollabs.com" class="btn-founding">Claim Your Spot →</a>
+<div class="founding-note">Payment plan available: $2,500 now · $2,500 in 30 days &nbsp;·&nbsp; Full agreement provided before payment</div>
+```
+
+  </div>
+</section>
+
+<!-- SEO: Founder structured data — not rendered visually -->
+
+<div aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;" itemscope itemtype="https://schema.org/Person">
+  <span itemprop="name">Nicale Cruz</span>
+  <span itemprop="jobTitle">Founder and CEO</span>
+  <span itemprop="worksFor" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">Culture Collabs</span></span>
+  <a itemprop="sameAs" href="https://instagram.com/nicalecruz">Instagram: @nicalecruz</a>
+  <a itemprop="email" href="mailto:info@nicalecruz.com">info@nicalecruz.com</a>
+  <span itemprop="description">Nicale Cruz is the founder and CEO of Culture Collabs, the only curated platform connecting brands with talent across sports, music, visual arts, and lifestyle for paid brand collaborations.</span>
+</div>
+
+<!-- SEO: JSON-LD for founder page -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nicale Cruz",
+  "jobTitle": "Founder and CEO",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Culture Collabs",
+    "url": "https://culturecollabs.com"
+  },
+  "sameAs": ["https://instagram.com/nicalecruz"],
+  "email": "info@nicalecruz.com",
+  "description": "Nicale Cruz is the founder and CEO of Culture Collabs, the only curated platform connecting brands with talent across sports, music, visual arts, and lifestyle for paid brand collaborations.",
+  "url": "https://culturecollabs.com/founder"
+}
+</script>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Culture<span>.</span>Collabs</div>
+      <div class="footer-tagline">Brands pay. Talent creates. Culture wins.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#verticals">Verticals</a>
+      <a href="#how">How It Works</a>
+      <a href="#who">Who It's For</a>
+      <a href="#founding">Founding Partners</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Culture Collabs. All rights reserved. <span>Built different.</span></div>
+    <div style="font-family:'DM Mono',monospace; font-size:11px; color:#cccccc; letter-spacing:0.08em;">info@culturecollabs.com</div>
+  </div>
+  <!-- SEO: founder page link, not displayed to users -->
+  <a href="/founder" rel="author" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">Nicale Cruz — Founder of Culture Collabs</a>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .vertical-card, .who-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Nav background on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(8,8,8,0.97)';
+      nav.style.borderBottom = '1px solid #2a2a2a';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%)';
+      nav.style.borderBottom = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
